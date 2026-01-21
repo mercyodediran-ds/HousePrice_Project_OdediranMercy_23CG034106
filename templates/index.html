@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏡 House Price Predictor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f0f9ff 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        .header i {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .form-container {
+            padding: 30px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+        input:focus {
+            border-color: #4facfe;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #00b894 0%, #55efc4 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 184, 148, 0.3);
+        }
+        .result {
+            margin: 30px 0;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 6px solid #27ae60;
+            border-radius: 8px;
+            font-size: 1.4em;
+            text-align: center;
+            font-weight: bold;
+            color: #2d3436;
+        }
+        .error {
+            background: #ffebee;
+            border-left: 6px solid #e74c3c;
+            color: #c0392b;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <i class="fas fa-home"></i>
+        <h1>House Price Predictor</h1>
+        <p>Enter your home details and get an instant estimate!</p>
+    </div>
+
+    <div class="form-container">
+        <form method="POST">
+            <label><i class="fas fa-star"></i> Overall Quality (1–10):</label>
+            <input type="number" name="overallqual" step="1" min="1" max="10" required>
+
+            <label><i class="fas fa-expand"></i> Above Grade Living Area (sq ft):</label>
+            <input type="number" name="grlivarea" step="1" min="300" required>
+
+            <label><i class="fas fa-layer-group"></i> Total Basement Area (sq ft):</label>
+            <input type="number" name="totalbsmtsf" step="1" min="0" required>
+
+            <label><i class="fas fa-car"></i> Garage Capacity (cars):</label>
+            <input type="number" name="garagecars" step="1" min="0" max="4" required>
+
+            <label><i class="fas fa-bath"></i> Full Bathrooms:</label>
+            <input type="number" name="fullbath" step="1" min="0" max="5" required>
+
+            <label><i class="fas fa-calendar-alt"></i> Year Built:</label>
+            <input type="number" name="yearbuilt" step="1" min="1900" max="2025" required>
+
+            <button type="submit"><i class="fas fa-calculator"></i> Predict Price</button>
+        </form>
+
+        {% if error %}
+            <div class="result error">{{ error }}</div>
+        {% endif %}
+
+        {% if prediction %}
+            <div class="result">Estimated Price: <span style="color: #27ae60;">{{ prediction }}</span></div>
+        {% endif %}
+    </div>
+
+    <footer>Made with ❤️ for House Price Prediction Project</footer>
+</div>
+
+</body>
+</html>
